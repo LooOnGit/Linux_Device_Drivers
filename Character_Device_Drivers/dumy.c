@@ -10,7 +10,7 @@ static struct class *dummy_class;
 static struct cdev dummy_cdev;
 
 
-int dummy_open(struct inode * inode, struct file * filp)
+int dummy_open(struct inode * inode, struct file *  )
 {
     pr_info("Someone tried to open me\n");
     return 0;

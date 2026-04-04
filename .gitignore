@@ -1,0 +1,19 @@
+# Build output directory
+build/
+
+# Kernel module build artifacts (nếu không dùng build/)
+*.ko
+*.o
+*.mod
+*.mod.c
+*.symvers
+*.order
+
+# Kernel build hidden files
+.*.cmd
+.tmp_versions/
+
+# Misc
+*.swp
+*.swo
+*~
