@@ -1,17 +1,17 @@
 #include <linux/cdev.h>   //for character device
+#include <linux/delay.h>  // msleep function
 #include <linux/device.h> //for device and class
 #include <linux/fs.h>     //for file operation functions
 #include <linux/gpio.h>   //for gpio functions
 #include <linux/gpio/consumer.h>
+#include <linux/i2c.h>             // I2C functions
 #include <linux/init.h>            //for macro __init and __exit
 #include <linux/kernel.h>          //for printk
 #include <linux/module.h>          //define information module authen, liences
 #include <linux/of.h>              // Device Tree API
 #include <linux/platform_device.h> // Platform Driver API
-#include <linux/uaccess.h>         //for copy_to_user and copy_from_user
-#include <linux/i2c.h>             // I2C functions
-#include <linux/delay.h>           // msleep function
 #include <linux/slab.h>            // kmalloc function
+#include <linux/uaccess.h>         //for copy_to_user and copy_from_user
 #define DEV_NAME "LOO_LED"
 #define DEV_CLASS "LOO_class"
 
@@ -107,8 +107,8 @@ static int ssd1306_init(struct i2c_client *client) {
   ret |= ssd1306_write_cmd(client, 0x40); /* Set Start Line 0 */
 
   /* Enable charge pump (Critical for turning on the screen!) */
-  ret |= ssd1306_write_cmd(client, 0x8D); 
-  ret |= ssd1306_write_cmd(client, 0x14); 
+  ret |= ssd1306_write_cmd(client, 0x8D);
+  ret |= ssd1306_write_cmd(client, 0x14);
 
   ret |= ssd1306_write_cmd(client, SSD1306_SET_MEM_MODE); /* 0x20 */
   ret |= ssd1306_write_cmd(client, 0x02);                 /* Page Addressing */
@@ -165,14 +165,22 @@ static int ssd1306_flush(struct oled_dev *oled) {
 
 static const uint8_t *get_font(char c) {
   switch (c) {
-    case ' ': return font5x7[0];
-    case '!': return font5x7[1];
-    case '0': return font5x7[2];
-    case '1': return font5x7[3];
-    case '2': return font5x7[4];
-    case 'A': return font5x7[5];
-    case 'B': return font5x7[6];
-    default:  return font5x7[0]; /* Mặc định in khoảng trắng nếu không có font */
+  case ' ':
+    return font5x7[0];
+  case '!':
+    return font5x7[1];
+  case '0':
+    return font5x7[2];
+  case '1':
+    return font5x7[3];
+  case '2':
+    return font5x7[4];
+  case 'A':
+    return font5x7[5];
+  case 'B':
+    return font5x7[6];
+  default:
+    return font5x7[0];
   }
 }
 
