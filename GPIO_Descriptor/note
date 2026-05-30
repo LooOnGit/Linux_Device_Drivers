@@ -1,0 +1,8 @@
+/ {
+	my_custom_device {
+		compatible = "loo,my-custom-driver";
+		status = "okay";
+		
+		myled-gpios = <0x22 0x16 0x00>; 
+	};
+};
